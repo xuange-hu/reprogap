@@ -22,7 +22,7 @@ RULE_BY_ID = {r.id: r for r in RULES}
 
 
 LATEST_IMAGE = re.compile(r"^\s*FROM\s+\S+:latest\b", re.I)
-INSTALL = re.compile(r"\b(?:apt[- ]get\s+install|npm\s+i(?:nstall)?|pip\s+install)\b", re.I)
+INSTALL = re.compile(r"\b(?:apt(?:[- ]get)?\s+install|npm\s+i(?:nstall)?|pip\s+install)\b", re.I)
 VERSIONED = re.compile(r"(?:==|=|@|>=|~>)\s*[0-9]|\b[0-9]+\.[0-9]+")
 CLOCK = re.compile(r"(?:\$\(date|\bdate\s|\$NOW|\$BUILD_TIME|build[_ -]?timestamp)", re.I)
 UNSORTED_LS = re.compile(r"\bls\b(?!.*\|\s*sort)", re.I)
