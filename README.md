@@ -6,20 +6,28 @@
 
 ```bash
 cd reprogap
-python -m pip install -e .
+python -m pip install "reprogap @ git+https://github.com/xuange-hu/reprogap@v1"
 python -m reprogap --build config/Dockerfile
 python -m reprogap --build config/Dockerfile --format json
 python -m reprogap --build config/Dockerfile --fail-on critical
 ```
 
-第一条命令节选输出：
+第一条命令输出：
 
 ```text
 reprogap report
   scanned   : 6
-  findings  : 4
-  [critical  ] RP001 Dockerfile:1 latest base image
+  findings  : 5
+  [critical] RP001 Dockerfile:1 latest base image
              evidence: FROM python:latest
+  [high    ] RP002 Dockerfile:3 unpinned dependency install
+             evidence: RUN apt-get install -y curl
+  [high    ] RP002 Dockerfile:4 unpinned dependency install
+             evidence: RUN npm install left-pad
+  [medium  ] RP003 Dockerfile:5 build timestamp baked in
+             evidence: RUN echo $(date +%s) > BUILD_TIME
+  [medium  ] RP004 Dockerfile:6 non-deterministic file order
+             evidence: RUN ls files/ > manifest.txt
 ```
 
 ## 规则表
