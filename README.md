@@ -1,5 +1,8 @@
 # reprogap
 
+
+[![ci](https://github.com/xuange-hu/reprogap/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/xuange-hu/reprogap/actions/workflows/ci.yml) [![v1](https://img.shields.io/badge/tag-v1-blue)](https://github.com/xuange-hu/reprogap/releases/tag/v1)
+
 **基础镜像写 latest、依赖不钉版本、把构建时间戳烙进产物——可复现构建无从谈起。reprogap 逐行找出这些破坏确定性的因素。** 零依赖 Python 3.10+；text/json 双出口共用同一份 Report；每条结论带可复核证据。
 
 ## 三步跑通
